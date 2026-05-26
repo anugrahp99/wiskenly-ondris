@@ -62,13 +62,16 @@ const GALLERY_IMAGES = Object.freeze([
 const weddingDate = new Date("2026-07-11T10:00:00+07:00");
 const params = new URLSearchParams(window.location.search);
 const guestName = params.get("to")?.trim() || "Bapak/Ibu/Saudara/i";
-const storageKey = "wiskenly-ondris-rsvp-list";
+const API_ENDPOINTS = Object.freeze({
+  rsvp: "/api/rsvp",
+  messages: "/api/messages",
+});
 const defaultMessages = [
   {
-    name: "Theo Sasuwe",
+    attendeeName: "Theo Sasuwe",
     message:
       "Selamat berbahagia Ka Ade dan Ka Yon. Semoga kebahagian dan Kesejahteraan menyertai rumah tangga ka Ade",
-    submittedAt: "2026-05-17T00:00:00.000Z",
+    updatedAt: "2026-05-17T00:00:00.000Z",
   },
 ];
 
@@ -381,7 +384,7 @@ function MessagesSection() {
         <div class="reveal from-left">
           <p class="eyebrow">Ucapan Tamu</p>
           <h2>Ucapan Yang Terkirim</h2>
-          <p class="lead">Ucapan yang dikirim melalui RSVP akan ditampilkan di sini pada perangkat ini.</p>
+          <p class="lead">Ucapan yang dikirim melalui RSVP dari website akan ditampilkan di sini.</p>
         </div>
         <div class="message-list reveal from-right" id="messageList"></div>
       </div>
@@ -466,6 +469,7 @@ const lightboxViewport = document.querySelector("#lightboxViewport");
 const lightboxImage = document.querySelector("#lightboxImage");
 const lightboxCaption = document.querySelector("#lightboxCaption");
 let lastActiveGalleryCard = null;
+let liveMessages = [...defaultMessages];
 
 function setMusicState(isPlaying) {
   musicButton.classList.toggle("is-muted", !isPlaying);
@@ -627,18 +631,9 @@ copyButtons.forEach((button) => {
 
 rsvpForm.addEventListener("submit", (event) => {
   event.preventDefault();
-
-  const formData = new FormData(rsvpForm);
-  const response = Object.fromEntries(formData.entries());
-  response.recipient = guestName;
-  response.submittedAt = new Date().toISOString();
-
-  const savedResponses = getSavedResponses();
-  savedResponses.unshift(response);
-  localStorage.setItem(storageKey, JSON.stringify(savedResponses.slice(0, 12)));
-  formStatus.textContent = "Terima kasih. RSVP dan ucapan Anda sudah tercatat.";
-  renderMessages();
-  rsvpForm.reset();
+  submitRsvp().catch((error) => {
+    formStatus.textContent = error.message;
+  });
 });
 
 generateInvite.addEventListener("click", async () => {
@@ -655,19 +650,19 @@ generateInvite.addEventListener("click", async () => {
   }
 });
 
-function getSavedResponses() {
-  try {
-    return JSON.parse(localStorage.getItem(storageKey)) || [];
-  } catch {
-    return [];
+async function fetchJson(url, init = {}) {
+  const response = await fetch(url, init);
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok || data.ok === false) {
+    throw new Error(data.message || "Terjadi kendala saat berkomunikasi dengan server.");
   }
+
+  return data;
 }
 
 function renderMessages() {
-  const responses = [
-    ...getSavedResponses().filter((response) => response.message?.trim()),
-    ...defaultMessages,
-  ];
+  const responses = liveMessages.filter((response) => response.message?.trim());
 
   if (!responses.length) {
     messageList.innerHTML = `
@@ -682,10 +677,47 @@ function renderMessages() {
     .map((response) => `
       <article class="message-card">
         <p>${escapeHtml(response.message)}</p>
-        <span>${escapeHtml(response.name || "Tamu Undangan")}</span>
+        <span>${escapeHtml(response.attendeeName || response.name || "Tamu Undangan")}</span>
       </article>
     `)
     .join("");
+}
+
+async function loadMessages() {
+  try {
+    const data = await fetchJson(API_ENDPOINTS.messages);
+    liveMessages = [...(data.messages || []), ...defaultMessages];
+  } catch {
+    liveMessages = [...defaultMessages];
+  }
+
+  renderMessages();
+}
+
+async function submitRsvp() {
+  const formData = new FormData(rsvpForm);
+  const payload = {
+    recipientName: guestName,
+    attendeeName: String(formData.get("name") || "").trim(),
+    attendance: String(formData.get("attendance") || ""),
+    guestCount: Number(formData.get("guests") || 1),
+    message: String(formData.get("message") || "").trim(),
+  };
+
+  formStatus.textContent = "Sedang mengirim RSVP...";
+
+  const data = await fetchJson(API_ENDPOINTS.rsvp, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  formStatus.textContent = data.message || "RSVP berhasil dikirim.";
+  rsvpForm.reset();
+  rsvpForm.elements.guests.value = "1";
+  await loadMessages();
 }
 
 function loadImage(src) {
@@ -923,4 +955,4 @@ function base64ToBytes(base64) {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-renderMessages();
+loadMessages();
