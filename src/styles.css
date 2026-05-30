@@ -11,7 +11,7 @@
   --line: rgba(255, 255, 255, 0.22);
   --ink-line: rgba(0, 58, 107, 0.14);
   --shadow: 0 30px 90px rgba(0, 21, 42, 0.28);
-  --script: "Lavishly Yours", "Brush Script MT", cursive;
+  --script: "Rouge Script", "Brush Script MT", cursive;
   --serif: "Playfair Display", Georgia, serif;
   --sans: "Elms Sans", "Jost", "Inter", Arial, sans-serif;
 }
@@ -835,106 +835,6 @@ h3 {
   align-items: center;
 }
 
-.gift-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.08fr);
-  gap: clamp(28px, 6vw, 70px);
-  align-items: center;
-}
-
-.gift-cards {
-  display: grid;
-  gap: 16px;
-}
-
-.gift-card {
-  padding: clamp(24px, 4vw, 34px);
-  border: 1px solid var(--ink-line);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(16px);
-}
-
-.gift-card span {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--blue);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.gift-card strong {
-  display: block;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(1.8rem, 4vw, 3rem);
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.gift-account-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 8px;
-}
-
-.copy-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex: 0 0 auto;
-  min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid rgba(0, 58, 107, 0.16);
-  border-radius: 999px;
-  background: rgba(0, 58, 107, 0.06);
-  color: var(--blue);
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    background 220ms ease,
-    border-color 220ms ease,
-    color 220ms ease,
-    transform 220ms ease;
-}
-
-.copy-button:hover,
-.copy-button:focus-visible {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--blue-deep);
-  transform: translateY(-1px);
-}
-
-.copy-button:disabled {
-  cursor: default;
-  opacity: 0.86;
-  transform: none;
-}
-
-.copy-button svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.gift-card p {
-  margin-bottom: 0;
-  color: var(--muted);
-}
-
 .rsvp-form {
   display: grid;
   gap: 16px;
@@ -1152,7 +1052,6 @@ textarea {
   .two-column,
   .event-panel,
   .rsvp-layout,
-  .gift-layout,
   .e-invite-layout,
   .messages-layout {
     grid-template-columns: 1fr;
@@ -1237,8 +1136,7 @@ textarea {
   .portrait-frame,
   .event-card,
   .rsvp-form,
-  .download-card,
-  .gift-card {
+  .download-card {
     border-radius: 18px;
   }
 
@@ -1258,10 +1156,5 @@ textarea {
   .countdown div {
     min-height: 108px;
     border-radius: 16px;
-  }
-
-  .gift-account-row {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }

@@ -2,90 +2,95 @@ const IMAGE_BASE_PATH = "/images";
 import "./styles.css";
 
 const IMAGE_SETS = Object.freeze({
-  feature: {
-    cover: `${IMAGE_BASE_PATH}/wiskenly-wide1.png`,
-    couple: `${IMAGE_BASE_PATH}/wiskenly-wide2.png`,
-    intro: `${IMAGE_BASE_PATH}/wiskenly-kapal.png`,
-    tradition: `${IMAGE_BASE_PATH}/wiskenly3.png`,
-  },
-  portrait: {
-    classic: `${IMAGE_BASE_PATH}/wiskenly1.png`,
-    soft: `${IMAGE_BASE_PATH}/wiskenly2.png`,
-    outdoor: `${IMAGE_BASE_PATH}/wiskenly5.png`,
-  },
-  studioFun: {
-    closeEyes: `${IMAGE_BASE_PATH}/wiskenly6.JPG`,
-    glasses: `${IMAGE_BASE_PATH}/wiskenly7.JPG`,
-    cowboy: `${IMAGE_BASE_PATH}/wiskenly8.JPG`,
-  },
+    feature: {
+        cover: `${IMAGE_BASE_PATH}/wiskenly-wide1.png`,
+        couple: `${IMAGE_BASE_PATH}/wiskenly-wide2.png`,
+        intro: `${IMAGE_BASE_PATH}/wiskenly-kapal.png`,
+        tradition: `${IMAGE_BASE_PATH}/wiskenly3.png`,
+    },
+    portrait: {
+        classic: `${IMAGE_BASE_PATH}/wiskenly1.png`,
+        soft: `${IMAGE_BASE_PATH}/wiskenly2.png`,
+        outdoor: `${IMAGE_BASE_PATH}/wiskenly5.png`,
+    },
+    studioFun: {
+        closeEyes: `${IMAGE_BASE_PATH}/wiskenly6.JPG`,
+        glasses: `${IMAGE_BASE_PATH}/wiskenly7.JPG`,
+        cowboy: `${IMAGE_BASE_PATH}/wiskenly8.JPG`,
+        candid: `${IMAGE_BASE_PATH}/wiskenly-9.png`,
+    },
 });
 
 const GALLERY_IMAGES = Object.freeze([
-  {
-    src: IMAGE_SETS.feature.cover,
-    alt: "Wide portrait of Wiskenly and Ondris",
-  },
-  {
-    src: IMAGE_SETS.feature.couple,
-    alt: "Formal portrait of Wiskenly and Ondris",
-  },
-  {
-    src: IMAGE_SETS.feature.intro,
-    alt: "Warm portrait of Wiskenly and Ondris",
-  },
-  {
-    src: IMAGE_SETS.portrait.soft,
-    alt: "Soft portrait of Wiskenly and Ondris",
-  },
-  {
-    src: IMAGE_SETS.portrait.classic,
-    alt: "Elegant portrait of Wiskenly and Ondris",
-  },
-  {
-    src: IMAGE_SETS.portrait.outdoor,
-    alt: "Outdoor portrait of Wiskenly and Ondris",
-  },
-  {
-    src: IMAGE_SETS.studioFun.glasses,
-    alt: "Studio fun portrait of Wiskenly and Ondris",
-  },
-  {
-    src: IMAGE_SETS.studioFun.closeEyes,
-    alt: "Studio portrait of Wiskenly and Ondris with playful pose",
-  },
-  {
-    src: IMAGE_SETS.studioFun.cowboy,
-    alt: "Studio portrait of Wiskenly and Ondris with cowboy hats",
-  },
+    {
+        src: IMAGE_SETS.feature.cover,
+        alt: "Wide portrait of Wiskenly and Ondris",
+    },
+    {
+        src: IMAGE_SETS.feature.couple,
+        alt: "Formal portrait of Wiskenly and Ondris",
+    },
+    {
+        src: IMAGE_SETS.feature.intro,
+        alt: "Warm portrait of Wiskenly and Ondris",
+    },
+    {
+        src: IMAGE_SETS.portrait.soft,
+        alt: "Soft portrait of Wiskenly and Ondris",
+    },
+    {
+        src: IMAGE_SETS.portrait.classic,
+        alt: "Elegant portrait of Wiskenly and Ondris",
+    },
+    {
+        src: IMAGE_SETS.studioFun.candid,
+        alt: "Candid portrait of Wiskenly and Ondris",
+    },
+    {
+        src: IMAGE_SETS.portrait.outdoor,
+        alt: "Outdoor portrait of Wiskenly and Ondris",
+    },
+    {
+        src: IMAGE_SETS.studioFun.glasses,
+        alt: "Studio fun portrait of Wiskenly and Ondris",
+    },
+    {
+        src: IMAGE_SETS.studioFun.closeEyes,
+        alt: "Studio portrait of Wiskenly and Ondris with playful pose",
+    },
+    {
+        src: IMAGE_SETS.studioFun.cowboy,
+        alt: "Studio portrait of Wiskenly and Ondris with cowboy hats",
+    },
 ]);
 
 const weddingDate = new Date("2026-07-11T10:00:00+07:00");
 const params = new URLSearchParams(window.location.search);
 const guestName = params.get("to")?.trim() || "Bapak/Ibu/Saudara/i";
 const API_ENDPOINTS = Object.freeze({
-  rsvp: "/api/rsvp",
-  messages: "/api/messages",
+    rsvp: "/api/rsvp",
+    messages: "/api/messages",
 });
 const defaultMessages = [
-  {
-    attendeeName: "Theo Sasuwe",
-    message:
-      "Selamat berbahagia Ka Ade dan Ka Yon. Semoga kebahagian dan Kesejahteraan menyertai rumah tangga ka Ade",
-    updatedAt: "2026-05-17T00:00:00.000Z",
-  },
+    {
+        attendeeName: "Theo Sasuwe",
+        message:
+            "Selamat berbahagia Ka Ade dan Ka Yon. Semoga kebahagian dan Kesejahteraan menyertai rumah tangga ka Ade",
+        updatedAt: "2026-05-17T00:00:00.000Z",
+    },
 ];
 
 function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
 }
 
 function Cover() {
-  return `
+    return `
     <section class="cover" id="cover" aria-label="Invitation cover">
       <div class="cover-card">
         <div class="cover-title">
@@ -106,7 +111,7 @@ function Cover() {
 }
 
 function HeroSection() {
-  return `
+    return `
     <section class="section section-blue hero" id="home">
       <nav class="top-nav" aria-label="Main navigation">
         <a href="#home" class="brand">W & O</a>
@@ -128,7 +133,7 @@ function HeroSection() {
 }
 
 function IntroSection() {
-  return `
+    return `
     <section class="section section-white" id="intro">
       <div class="section-inner two-column intro-grid">
         <div class="intro-copy reveal from-left">
@@ -147,7 +152,7 @@ function IntroSection() {
 }
 
 function CoupleSection() {
-  return `
+    return `
     <section class="section section-blue" id="couple">
       <div class="section-inner two-column">
         <div class="portrait-frame reveal from-left">
@@ -157,12 +162,12 @@ function CoupleSection() {
           <div class="name-line">
             <p>Mempelai Wanita</p>
             <h3 class="script-name">Wiskenly Tamaka</h3>
-            <span>Putri dari Alm. Bapak Hidayat Tamaka & Alm. Ibu Aghusta Sasuwe</span>
+            <span>Putri Bungsu dari Alm. Bapak Hidayat Tamaka & Alm. Ibu Aghusta Sasuwe</span>
           </div>
           <div class="name-line">
             <p>Mempelai Pria</p>
             <h3 class="script-name">Ondris Jacob Zachawerus</h3>
-            <span>Putra dari Alm. Bapak Edelhard Zachawerus dan Ibu Pelmi Tonggengbio</span>
+            <span>Putra Pertama dari Alm. Bapak Edelhard Zachawerus dan Ibu Pelmi Tonggengbio</span>
           </div>
           <blockquote class="verse">
             <span>KOLOSE 3:14-15</span>
@@ -175,7 +180,7 @@ function CoupleSection() {
 }
 
 function DateSection() {
-  return `
+    return `
     <section class="section section-blue" id="date">
       <div class="section-inner reveal">
         <p class="eyebrow">Simpan Tanggal</p>
@@ -193,7 +198,7 @@ function DateSection() {
 }
 
 function EventSection() {
-  return `
+    return `
     <section class="section section-white" id="event">
       <div class="section-inner event-panel">
         <article class="event-card reveal from-left">
@@ -229,7 +234,7 @@ function EventSection() {
 }
 
 function GallerySection() {
-  return `
+    return `
     <section class="section section-blue" id="gallery">
       <div class="section-inner">
         <div class="reveal">
@@ -238,7 +243,7 @@ function GallerySection() {
         </div>
         <div class="gallery-grid">
           ${GALLERY_IMAGES.map(
-            (image) => `
+        (image) => `
               <button
                 class="portrait-frame gallery-card reveal zoom"
                 type="button"
@@ -249,7 +254,7 @@ function GallerySection() {
                 <img src="${image.src}" alt="${image.alt}" />
               </button>
             `
-          ).join("")}
+    ).join("")}
         </div>
       </div>
     </section>
@@ -257,7 +262,7 @@ function GallerySection() {
 }
 
 function RsvpSection() {
-  return `
+    return `
     <section class="section section-white" id="rsvp">
       <div class="section-inner rsvp-layout">
         <div class="reveal from-left">
@@ -296,64 +301,8 @@ function RsvpSection() {
   `;
 }
 
-function WeddingGiftSection() {
-  return `
-    <section class="section section-white" id="wedding-gift">
-      <div class="section-inner gift-layout">
-        <div class="reveal from-left">
-          <p class="eyebrow">Wedding Gift</p>
-          <h2>Tanda kasih untuk kami.</h2>
-          <p class="lead">
-            Tanpa mengurangi rasa hormat, bagi Bapak/Ibu/Saudara/i yang ingin memberikan tanda kasih kepada kami, dapat melalui transfer rekening di bawah ini. Doa dan kehadiran Anda tetap menjadi hadiah yang paling berarti bagi kami.
-          </p>
-        </div>
-        <div class="gift-cards reveal from-right">
-          <article class="gift-card">
-            <span>Bank BCA</span>
-            <div class="gift-account-row">
-              <strong>4142305881</strong>
-              <button
-                class="copy-button"
-                type="button"
-                data-copy-value="4142305881"
-                aria-label="Salin nomor rekening BCA"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 9a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z" />
-                  <path d="M6 15H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" />
-                </svg>
-                Salin
-              </button>
-            </div>
-            <p>Atas nama Wiskenly Tamaka</p>
-          </article>
-          <article class="gift-card">
-            <span>Bank Mandiri</span>
-            <div class="gift-account-row">
-              <strong>2131203129219</strong>
-              <button
-                class="copy-button"
-                type="button"
-                data-copy-value="2131203129219"
-                aria-label="Salin nomor rekening Mandiri"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 9a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z" />
-                  <path d="M6 15H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" />
-                </svg>
-                Salin
-              </button>
-            </div>
-            <p>Atas nama Ondris Jacob Zachawerus</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
 function EInvitationSection() {
-  return `
+    return `
     <section class="section section-white" id="e-invitation">
       <div class="section-inner e-invite-layout">
         <div class="reveal from-left">
@@ -378,7 +327,7 @@ function EInvitationSection() {
 }
 
 function MessagesSection() {
-  return `
+    return `
     <section class="section section-blue" id="messages">
       <div class="section-inner messages-layout">
         <div class="reveal from-left">
@@ -393,7 +342,7 @@ function MessagesSection() {
 }
 
 function EndSection() {
-  return `
+    return `
     <section class="end-section">
       <p>Made with ❤︎ by Sasuwe Technology</p>
     </section>
@@ -401,7 +350,7 @@ function EndSection() {
 }
 
 function App() {
-  return `
+    return `
     <div class="app">
       ${Cover()}
       <div class="site" id="site" aria-hidden="true">
@@ -412,7 +361,6 @@ function App() {
         ${EventSection()}
         ${GallerySection()}
         ${RsvpSection()}
-        ${WeddingGiftSection()}
         ${EInvitationSection()}
         ${MessagesSection()}
         ${EndSection()}
@@ -460,7 +408,6 @@ const messageList = document.querySelector("#messageList");
 const generateInvite = document.querySelector("#generateInvite");
 const pdfStatus = document.querySelector("#pdfStatus");
 const galleryCards = document.querySelectorAll(".gallery-card");
-const copyButtons = document.querySelectorAll(".copy-button");
 const galleryLightbox = document.querySelector("#galleryLightbox");
 const lightboxBackdrop = document.querySelector("#lightboxBackdrop");
 const lightboxCloseButton = document.querySelector("#lightboxCloseButton");
@@ -472,485 +419,449 @@ let lastActiveGalleryCard = null;
 let liveMessages = [...defaultMessages];
 
 function setMusicState(isPlaying) {
-  musicButton.classList.toggle("is-muted", !isPlaying);
-  musicButton.querySelector("span").textContent = isPlaying ? "Musik Aktif" : "Musik Nonaktif";
+    musicButton.classList.toggle("is-muted", !isPlaying);
+    musicButton.querySelector("span").textContent = isPlaying ? "Musik Aktif" : "Musik Nonaktif";
 }
 
 function playMusic() {
-  return music.play().then(() => setMusicState(true)).catch(() => setMusicState(false));
+    return music.play().then(() => setMusicState(true)).catch(() => setMusicState(false));
 }
 
 function openSite() {
-  cover.classList.add("is-hidden");
-  site.classList.add("is-open");
-  site.removeAttribute("aria-hidden");
-  document.body.classList.remove("cover-active");
-  musicButton.hidden = false;
-  playMusic();
+    cover.classList.add("is-hidden");
+    site.classList.add("is-open");
+    site.removeAttribute("aria-hidden");
+    document.body.classList.remove("cover-active");
+    musicButton.hidden = false;
+    playMusic();
 }
 
 openInvitation.addEventListener("click", openSite);
 
 musicButton.addEventListener("click", () => {
-  if (music.paused) {
-    playMusic();
-    return;
-  }
+    if (music.paused) {
+        playMusic();
+        return;
+    }
 
-  music.pause();
-  setMusicState(false);
+    music.pause();
+    setMusicState(false);
 });
 
 function formatNumber(value) {
-  return String(value).padStart(2, "0");
+    return String(value).padStart(2, "0");
 }
 
 function updateCountdown() {
-  const now = new Date();
-  const distance = Math.max(0, weddingDate.getTime() - now.getTime());
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((distance / (1000 * 60)) % 60);
-  const seconds = Math.floor((distance / 1000) % 60);
+    const now = new Date();
+    const distance = Math.max(0, weddingDate.getTime() - now.getTime());
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
 
-  document.querySelector("#days").textContent = formatNumber(days);
-  document.querySelector("#hours").textContent = formatNumber(hours);
-  document.querySelector("#minutes").textContent = formatNumber(minutes);
-  document.querySelector("#seconds").textContent = formatNumber(seconds);
+    document.querySelector("#days").textContent = formatNumber(days);
+    document.querySelector("#hours").textContent = formatNumber(hours);
+    document.querySelector("#minutes").textContent = formatNumber(minutes);
+    document.querySelector("#seconds").textContent = formatNumber(seconds);
 }
 
 const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.22 }
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    },
+    {threshold: 0.22}
 );
 
 document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
 function closeLightbox() {
-  galleryLightbox.hidden = true;
-  galleryLightbox.setAttribute("aria-hidden", "true");
-  galleryLightbox.classList.remove("is-open");
-  lightboxViewport.classList.remove("is-zoomed");
-  lightboxZoomButton.setAttribute("aria-pressed", "false");
-  lightboxZoomButton.textContent = "Zoom";
-  document.body.classList.remove("lightbox-open");
+    galleryLightbox.hidden = true;
+    galleryLightbox.setAttribute("aria-hidden", "true");
+    galleryLightbox.classList.remove("is-open");
+    lightboxViewport.classList.remove("is-zoomed");
+    lightboxZoomButton.setAttribute("aria-pressed", "false");
+    lightboxZoomButton.textContent = "Zoom";
+    document.body.classList.remove("lightbox-open");
 
-  if (lastActiveGalleryCard) {
-    lastActiveGalleryCard.focus();
-  }
+    if (lastActiveGalleryCard) {
+        lastActiveGalleryCard.focus();
+    }
 }
 
 function openLightbox(src, alt, trigger) {
-  lastActiveGalleryCard = trigger;
-  lightboxImage.src = src;
-  lightboxImage.alt = alt;
-  lightboxCaption.textContent = alt;
-  galleryLightbox.hidden = false;
-  galleryLightbox.setAttribute("aria-hidden", "false");
-  galleryLightbox.classList.add("is-open");
-  document.body.classList.add("lightbox-open");
-  lightboxViewport.classList.remove("is-zoomed");
-  lightboxZoomButton.setAttribute("aria-pressed", "false");
-  lightboxZoomButton.textContent = "Zoom";
-  lightboxCloseButton.focus();
+    lastActiveGalleryCard = trigger;
+    lightboxImage.src = src;
+    lightboxImage.alt = alt;
+    lightboxCaption.textContent = alt;
+    galleryLightbox.hidden = false;
+    galleryLightbox.setAttribute("aria-hidden", "false");
+    galleryLightbox.classList.add("is-open");
+    document.body.classList.add("lightbox-open");
+    lightboxViewport.classList.remove("is-zoomed");
+    lightboxZoomButton.setAttribute("aria-pressed", "false");
+    lightboxZoomButton.textContent = "Zoom";
+    lightboxCloseButton.focus();
 }
 
 galleryCards.forEach((card) => {
-  card.addEventListener("click", () => {
-    openLightbox(card.dataset.gallerySrc, card.dataset.galleryAlt, card);
-  });
+    card.addEventListener("click", () => {
+        openLightbox(card.dataset.gallerySrc, card.dataset.galleryAlt, card);
+    });
 });
 
 lightboxBackdrop.addEventListener("click", closeLightbox);
 lightboxCloseButton.addEventListener("click", closeLightbox);
 
 lightboxZoomButton.addEventListener("click", () => {
-  const isZoomed = lightboxViewport.classList.toggle("is-zoomed");
-  lightboxZoomButton.setAttribute("aria-pressed", String(isZoomed));
-  lightboxZoomButton.textContent = isZoomed ? "Zoom Out" : "Zoom";
+    const isZoomed = lightboxViewport.classList.toggle("is-zoomed");
+    lightboxZoomButton.setAttribute("aria-pressed", String(isZoomed));
+    lightboxZoomButton.textContent = isZoomed ? "Zoom Out" : "Zoom";
 });
 
 lightboxImage.addEventListener("click", () => {
-  const isZoomed = lightboxViewport.classList.toggle("is-zoomed");
-  lightboxZoomButton.setAttribute("aria-pressed", String(isZoomed));
-  lightboxZoomButton.textContent = isZoomed ? "Zoom Out" : "Zoom";
+    const isZoomed = lightboxViewport.classList.toggle("is-zoomed");
+    lightboxZoomButton.setAttribute("aria-pressed", String(isZoomed));
+    lightboxZoomButton.textContent = isZoomed ? "Zoom Out" : "Zoom";
 });
 
 document.addEventListener("keydown", (event) => {
-  if (galleryLightbox.hidden) {
-    return;
-  }
-
-  if (event.key === "Escape") {
-    closeLightbox();
-  }
-});
-
-async function copyText(value) {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(value);
-    return;
-  }
-
-  const helperInput = document.createElement("input");
-  helperInput.value = value;
-  helperInput.setAttribute("readonly", "");
-  helperInput.style.position = "absolute";
-  helperInput.style.left = "-9999px";
-  document.body.append(helperInput);
-  helperInput.select();
-  document.execCommand("copy");
-  helperInput.remove();
-}
-
-copyButtons.forEach((button) => {
-  button.addEventListener("click", async () => {
-    const originalLabel = button.textContent;
-    button.disabled = true;
-
-    try {
-      await copyText(button.dataset.copyValue || "");
-      button.textContent = "Tersalin";
-    } catch {
-      button.textContent = "Gagal";
+    if (galleryLightbox.hidden) {
+        return;
     }
 
-    window.setTimeout(() => {
-      button.textContent = originalLabel;
-      button.disabled = false;
-    }, 1600);
-  });
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
 });
 
 rsvpForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  submitRsvp().catch((error) => {
-    formStatus.textContent = error.message;
-  });
+    event.preventDefault();
+    submitRsvp().catch((error) => {
+        formStatus.textContent = error.message;
+    });
 });
 
 generateInvite.addEventListener("click", async () => {
-  generateInvite.disabled = true;
-  pdfStatus.textContent = "Sedang membuat PDF...";
+    generateInvite.disabled = true;
+    pdfStatus.textContent = "Sedang membuat PDF...";
 
-  try {
-    await generateInvitationPdf();
-    pdfStatus.textContent = "PDF undangan berhasil dibuat.";
-  } catch {
-    pdfStatus.textContent = "Maaf, PDF belum bisa dibuat. Silakan coba lagi.";
-  } finally {
-    generateInvite.disabled = false;
-  }
+    try {
+        await generateInvitationPdf();
+        pdfStatus.textContent = "PDF undangan berhasil dibuat.";
+    } catch {
+        pdfStatus.textContent = "Maaf, PDF belum bisa dibuat. Silakan coba lagi.";
+    } finally {
+        generateInvite.disabled = false;
+    }
 });
 
 async function fetchJson(url, init = {}) {
-  const response = await fetch(url, init);
-  const data = await response.json().catch(() => ({}));
+    const response = await fetch(url, init);
+    const data = await response.json().catch(() => ({}));
 
-  if (!response.ok || data.ok === false) {
-    throw new Error(data.message || "Terjadi kendala saat berkomunikasi dengan server.");
-  }
+    if (!response.ok || data.ok === false) {
+        throw new Error(data.message || "Terjadi kendala saat berkomunikasi dengan server.");
+    }
 
-  return data;
+    return data;
 }
 
 function renderMessages() {
-  const responses = liveMessages.filter((response) => response.message?.trim());
+    const responses = liveMessages.filter((response) => response.message?.trim());
 
-  if (!responses.length) {
-    messageList.innerHTML = `
+    if (!responses.length) {
+        messageList.innerHTML = `
       <article class="message-card is-empty">
         <p>Belum ada ucapan yang terkirim.</p>
       </article>
     `;
-    return;
-  }
+        return;
+    }
 
-  messageList.innerHTML = responses
-    .map((response) => `
+    messageList.innerHTML = responses
+        .map((response) => `
       <article class="message-card">
         <p>${escapeHtml(response.message)}</p>
         <span>${escapeHtml(response.attendeeName || response.name || "Tamu Undangan")}</span>
       </article>
     `)
-    .join("");
+        .join("");
 }
 
 async function loadMessages() {
-  try {
-    const data = await fetchJson(API_ENDPOINTS.messages);
-    liveMessages = [...(data.messages || []), ...defaultMessages];
-  } catch {
-    liveMessages = [...defaultMessages];
-  }
+    try {
+        const data = await fetchJson(API_ENDPOINTS.messages);
+        liveMessages = [...(data.messages || []), ...defaultMessages];
+    } catch {
+        liveMessages = [...defaultMessages];
+    }
 
-  renderMessages();
+    renderMessages();
 }
 
 async function submitRsvp() {
-  const formData = new FormData(rsvpForm);
-  const payload = {
-    recipientName: guestName,
-    attendeeName: String(formData.get("name") || "").trim(),
-    attendance: String(formData.get("attendance") || ""),
-    guestCount: Number(formData.get("guests") || 1),
-    message: String(formData.get("message") || "").trim(),
-  };
+    const formData = new FormData(rsvpForm);
+    const payload = {
+        recipientName: guestName,
+        attendeeName: String(formData.get("name") || "").trim(),
+        attendance: String(formData.get("attendance") || ""),
+        guestCount: Number(formData.get("guests") || 1),
+        message: String(formData.get("message") || "").trim(),
+    };
 
-  formStatus.textContent = "Sedang mengirim RSVP...";
+    formStatus.textContent = "Sedang mengirim RSVP...";
 
-  const data = await fetchJson(API_ENDPOINTS.rsvp, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+    const data = await fetchJson(API_ENDPOINTS.rsvp, {
+        method: "POST",
+        headers: {
+            "content-type": "application/json",
+        },
+        body: JSON.stringify(payload),
+    });
 
-  formStatus.textContent = data.message || "RSVP berhasil dikirim.";
-  rsvpForm.reset();
-  rsvpForm.elements.guests.value = "1";
-  await loadMessages();
+    formStatus.textContent = data.message || "RSVP berhasil dikirim.";
+    rsvpForm.reset();
+    rsvpForm.elements.guests.value = "1";
+    await loadMessages();
 }
 
 function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = reject;
-    image.src = src;
-  });
+    return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = src;
+    });
 }
 
 function wrapCanvasText(context, text, x, y, maxWidth, lineHeight) {
-  const words = text.split(" ");
-  let line = "";
-  let currentY = y;
+    const words = text.split(" ");
+    let line = "";
+    let currentY = y;
 
-  words.forEach((word, index) => {
-    const testLine = `${line}${word} `;
-    if (context.measureText(testLine).width > maxWidth && index > 0) {
-      context.fillText(line.trim(), x, currentY);
-      line = `${word} `;
-      currentY += lineHeight;
-      return;
-    }
+    words.forEach((word, index) => {
+        const testLine = `${line}${word} `;
+        if (context.measureText(testLine).width > maxWidth && index > 0) {
+            context.fillText(line.trim(), x, currentY);
+            line = `${word} `;
+            currentY += lineHeight;
+            return;
+        }
 
-    line = testLine;
-  });
+        line = testLine;
+    });
 
-  context.fillText(line.trim(), x, currentY);
-  return currentY + lineHeight;
+    context.fillText(line.trim(), x, currentY);
+    return currentY + lineHeight;
 }
 
 function wrapCanvasTextCenter(context, text, centerX, y, maxWidth, lineHeight) {
-  const words = text.split(" ");
-  const lines = [];
-  let line = "";
+    const words = text.split(" ");
+    const lines = [];
+    let line = "";
 
-  words.forEach((word, index) => {
-    const testLine = `${line}${word} `;
-    if (context.measureText(testLine).width > maxWidth && index > 0) {
-      lines.push(line.trim());
-      line = `${word} `;
-      return;
-    }
+    words.forEach((word, index) => {
+        const testLine = `${line}${word} `;
+        if (context.measureText(testLine).width > maxWidth && index > 0) {
+            lines.push(line.trim());
+            line = `${word} `;
+            return;
+        }
 
-    line = testLine;
-  });
+        line = testLine;
+    });
 
-  lines.push(line.trim());
-  lines.forEach((textLine, index) => {
-    context.fillText(textLine, centerX, y + index * lineHeight);
-  });
+    lines.push(line.trim());
+    lines.forEach((textLine, index) => {
+        context.fillText(textLine, centerX, y + index * lineHeight);
+    });
 
-  return y + lines.length * lineHeight;
+    return y + lines.length * lineHeight;
 }
 
 function drawCoverImage(context, image, x, y, width, height) {
-  const sourceRatio = image.width / image.height;
-  const targetRatio = width / height;
-  let sourceWidth = image.width;
-  let sourceHeight = image.height;
-  let sourceX = 0;
-  let sourceY = 0;
+    const sourceRatio = image.width / image.height;
+    const targetRatio = width / height;
+    let sourceWidth = image.width;
+    let sourceHeight = image.height;
+    let sourceX = 0;
+    let sourceY = 0;
 
-  if (sourceRatio > targetRatio) {
-    sourceWidth = image.height * targetRatio;
-    sourceX = (image.width - sourceWidth) / 2;
-  } else {
-    sourceHeight = image.width / targetRatio;
-    sourceY = (image.height - sourceHeight) / 2;
-  }
+    if (sourceRatio > targetRatio) {
+        sourceWidth = image.height * targetRatio;
+        sourceX = (image.width - sourceWidth) / 2;
+    } else {
+        sourceHeight = image.width / targetRatio;
+        sourceY = (image.height - sourceHeight) / 2;
+    }
 
-  context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, x, y, width, height);
+    context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, x, y, width, height);
 }
 
 async function generateInvitationPdf() {
-  await document.fonts.ready;
+    await document.fonts.ready;
 
-  const canvas = document.createElement("canvas");
-  canvas.width = 1240;
-  canvas.height = 1754;
-  const context = canvas.getContext("2d");
-  const image = await loadImage(IMAGE_SETS.feature.cover);
+    const canvas = document.createElement("canvas");
+    canvas.width = 1240;
+    canvas.height = 1754;
+    const context = canvas.getContext("2d");
+    const image = await loadImage(IMAGE_SETS.feature.cover);
 
-  context.fillStyle = "#ffffff";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  drawCoverImage(context, image, 0, 0, canvas.width, 660);
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    drawCoverImage(context, image, 0, 0, canvas.width, 660);
 
-  const gradient = context.createLinearGradient(0, 0, 0, 660);
-  gradient.addColorStop(0, "rgba(0, 21, 42, 0.15)");
-  gradient.addColorStop(1, "rgba(0, 21, 42, 0.88)");
-  context.fillStyle = gradient;
-  context.fillRect(0, 0, canvas.width, 660);
+    const gradient = context.createLinearGradient(0, 0, 0, 660);
+    gradient.addColorStop(0, "rgba(0, 21, 42, 0.15)");
+    gradient.addColorStop(1, "rgba(0, 21, 42, 0.88)");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, canvas.width, 660);
 
-  context.strokeStyle = "#d8bd73";
-  context.lineWidth = 3;
-  context.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
+    context.strokeStyle = "#d8bd73";
+    context.lineWidth = 3;
+    context.strokeRect(42, 42, canvas.width - 84, canvas.height - 84);
 
-  context.textAlign = "center";
-  context.fillStyle = "#ffffff";
+    context.textAlign = "center";
+    context.fillStyle = "#ffffff";
   context.font = "56px Playfair Display, Georgia, serif";
-  context.fillText("Undangan Pernikahan", canvas.width / 2, 488);
-  context.font = "112px Lavishly Yours, cursive";
-  context.fillText("Wiskenly & Ondris", canvas.width / 2, 590);
+    context.fillText("Undangan Pernikahan", canvas.width / 2, 488);
+  context.font = "112px Rouge Script, cursive";
+    context.fillText("Wiskenly & Ondris", canvas.width / 2, 590);
 
-  context.fillStyle = "#003a6b";
+    context.fillStyle = "#003a6b";
   context.font = "30px Elms Sans, Arial, sans-serif";
-  context.fillText("Kepada Yth.", canvas.width / 2, 770);
+    context.fillText("Kepada Yth.", canvas.width / 2, 770);
   context.font = "46px Playfair Display, Georgia, serif";
-  let currentY = wrapCanvasTextCenter(context, guestName, canvas.width / 2, 820, 880, 56) + 38;
+    let currentY = wrapCanvasTextCenter(context, guestName, canvas.width / 2, 820, 880, 56) + 38;
 
-  context.fillStyle = "#6c8295";
+    context.fillStyle = "#6c8295";
   context.font = "27px Elms Sans, Arial, sans-serif";
-  currentY = wrapCanvasTextCenter(
-    context,
-    "Dengan hormat kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam hari bahagia kami.",
-    canvas.width / 2,
-    currentY,
-    880,
-    39
-  ) + 6;
-  currentY = wrapCanvasTextCenter(
-    context,
-    "Menjadi kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
-    canvas.width / 2,
-    currentY,
-    880,
-    39
-  ) + 52;
+    currentY = wrapCanvasTextCenter(
+        context,
+        "Dengan hormat kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam hari bahagia kami.",
+        canvas.width / 2,
+        currentY,
+        880,
+        39
+    ) + 6;
+    currentY = wrapCanvasTextCenter(
+        context,
+        "Menjadi kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
+        canvas.width / 2,
+        currentY,
+        880,
+        39
+    ) + 52;
 
-  context.fillStyle = "#003a6b";
+    context.fillStyle = "#003a6b";
   context.font = "38px Playfair Display, Georgia, serif";
-  context.fillText("Sabtu, 11 Juli 2026", canvas.width / 2, currentY);
-  currentY += 68;
+    context.fillText("Sabtu, 11 Juli 2026", canvas.width / 2, currentY);
+    currentY += 68;
 
   context.font = "29px Elms Sans, Arial, sans-serif";
-  context.fillText("Pemberkatan Nikah: 13.00 - 15.00 WIB", canvas.width / 2, currentY);
-  currentY += 44;
-  context.fillText("Resepsi Pernikahan: 15.00 - 18.00 WIB", canvas.width / 2, currentY);
-  currentY += 74;
+    context.fillText("Pemberkatan Nikah: 13.00 - 15.00 WIB", canvas.width / 2, currentY);
+    currentY += 44;
+    context.fillText("Resepsi Pernikahan: 15.00 - 18.00 WIB", canvas.width / 2, currentY);
+    currentY += 74;
 
   context.font = "34px Playfair Display, Georgia, serif";
-  context.fillText("GMIST Galilea Jakarta Utara", canvas.width / 2, currentY);
-  currentY += 42;
-  context.fillStyle = "#6c8295";
+    context.fillText("GMIST Galilea Jakarta Utara", canvas.width / 2, currentY);
+    currentY += 42;
+    context.fillStyle = "#6c8295";
   context.font = "27px Elms Sans, Arial, sans-serif";
-  currentY = wrapCanvasTextCenter(context, "Jalan Mengkudu No. 8", canvas.width / 2, currentY, 880, 38) + 58;
+    currentY = wrapCanvasTextCenter(context, "Jalan Mengkudu No. 8", canvas.width / 2, currentY, 880, 38) + 58;
 
-  context.fillStyle = "#003a6b";
+    context.fillStyle = "#003a6b";
   context.font = "24px Elms Sans, Arial, sans-serif";
-  context.fillText("1 Korintus 1:4", canvas.width / 2, currentY);
-  currentY += 40;
-  context.fillStyle = "#6c8295";
+    context.fillText("1 Korintus 1:4", canvas.width / 2, currentY);
+    currentY += 40;
+    context.fillStyle = "#6c8295";
   context.font = "25px Playfair Display, Georgia, serif";
-  wrapCanvasTextCenter(
-    context,
-    "Kami senantiasa mengucap syukur kepada Allah karena kasih karunia-Nya yang dianugerahkan dalam Kristus Yesus.",
-    canvas.width / 2,
-    currentY,
-    880,
-    38
-  );
+    wrapCanvasTextCenter(
+        context,
+        "Kami senantiasa mengucap syukur kepada Allah karena kasih karunia-Nya yang dianugerahkan dalam Kristus Yesus.",
+        canvas.width / 2,
+        currentY,
+        880,
+        38
+    );
 
-  const jpegData = canvas.toDataURL("image/jpeg", 0.92);
-  const pdfBlob = createPdfFromJpeg(jpegData, canvas.width, canvas.height);
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(pdfBlob);
-  link.download = `undangan-wiskenly-ondris-${slugify(guestName)}.pdf`;
-  link.click();
-  URL.revokeObjectURL(link.href);
+    const jpegData = canvas.toDataURL("image/jpeg", 0.92);
+    const pdfBlob = createPdfFromJpeg(jpegData, canvas.width, canvas.height);
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(pdfBlob);
+    link.download = `undangan-wiskenly-ondris-${slugify(guestName)}.pdf`;
+    link.click();
+    URL.revokeObjectURL(link.href);
 }
 
 function slugify(value) {
-  return String(value)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "") || "tamu";
+    return String(value)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "tamu";
 }
 
 function createPdfFromJpeg(dataUrl, imageWidth, imageHeight) {
-  const pageWidth = 595.28;
-  const pageHeight = 841.89;
-  const imageBytes = base64ToBytes(dataUrl.split(",")[1]);
-  const encoder = new TextEncoder();
-  const parts = [];
-  const offsets = [0];
-  let offset = 0;
+    const pageWidth = 595.28;
+    const pageHeight = 841.89;
+    const imageBytes = base64ToBytes(dataUrl.split(",")[1]);
+    const encoder = new TextEncoder();
+    const parts = [];
+    const offsets = [0];
+    let offset = 0;
 
-  function add(part) {
-    const bytes = typeof part === "string" ? encoder.encode(part) : part;
-    parts.push(bytes);
-    offset += bytes.length;
-  }
+    function add(part) {
+        const bytes = typeof part === "string" ? encoder.encode(part) : part;
+        parts.push(bytes);
+        offset += bytes.length;
+    }
 
-  function addObject(number, bodyParts) {
-    offsets[number] = offset;
-    add(`${number} 0 obj\n`);
-    bodyParts.forEach(add);
-    add("\nendobj\n");
-  }
+    function addObject(number, bodyParts) {
+        offsets[number] = offset;
+        add(`${number} 0 obj\n`);
+        bodyParts.forEach(add);
+        add("\nendobj\n");
+    }
 
-  add("%PDF-1.4\n");
-  addObject(1, ["<< /Type /Catalog /Pages 2 0 R >>"]);
-  addObject(2, ["<< /Type /Pages /Kids [3 0 R] /Count 1 >>"]);
-  addObject(3, [
-    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`,
-  ]);
-  addObject(4, [
-    `<< /Type /XObject /Subtype /Image /Width ${imageWidth} /Height ${imageHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imageBytes.length} >>\nstream\n`,
-    imageBytes,
-    "\nendstream",
-  ]);
+    add("%PDF-1.4\n");
+    addObject(1, ["<< /Type /Catalog /Pages 2 0 R >>"]);
+    addObject(2, ["<< /Type /Pages /Kids [3 0 R] /Count 1 >>"]);
+    addObject(3, [
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`,
+    ]);
+    addObject(4, [
+        `<< /Type /XObject /Subtype /Image /Width ${imageWidth} /Height ${imageHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imageBytes.length} >>\nstream\n`,
+        imageBytes,
+        "\nendstream",
+    ]);
 
-  const content = `q\n${pageWidth} 0 0 ${pageHeight} 0 0 cm\n/Im0 Do\nQ`;
-  addObject(5, [`<< /Length ${content.length} >>\nstream\n${content}\nendstream`]);
+    const content = `q\n${pageWidth} 0 0 ${pageHeight} 0 0 cm\n/Im0 Do\nQ`;
+    addObject(5, [`<< /Length ${content.length} >>\nstream\n${content}\nendstream`]);
 
-  const xrefOffset = offset;
-  add(`xref\n0 6\n0000000000 65535 f \n`);
-  for (let index = 1; index <= 5; index += 1) {
-    add(`${String(offsets[index]).padStart(10, "0")} 00000 n \n`);
-  }
-  add(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+    const xrefOffset = offset;
+    add(`xref\n0 6\n0000000000 65535 f \n`);
+    for (let index = 1; index <= 5; index += 1) {
+        add(`${String(offsets[index]).padStart(10, "0")} 00000 n \n`);
+    }
+    add(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
 
-  return new Blob(parts, { type: "application/pdf" });
+    return new Blob(parts, {type: "application/pdf"});
 }
 
 function base64ToBytes(base64) {
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let index = 0; index < binary.length; index += 1) {
-    bytes[index] = binary.charCodeAt(index);
-  }
-  return bytes;
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+        bytes[index] = binary.charCodeAt(index);
+    }
+    return bytes;
 }
 
 updateCountdown();
