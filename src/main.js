@@ -3,14 +3,14 @@ import "./styles.css";
 
 const IMAGE_SETS = Object.freeze({
     feature: {
-        cover: `${IMAGE_BASE_PATH}/wiskenly-wide1.png`,
-        couple: `${IMAGE_BASE_PATH}/wiskenly-wide2.png`,
+        cover: `${IMAGE_BASE_PATH}/wiskenly-wide2.png`,
+        couple: `${IMAGE_BASE_PATH}/wiskenly2.png`,
         intro: `${IMAGE_BASE_PATH}/wiskenly-kapal.png`,
         tradition: `${IMAGE_BASE_PATH}/wiskenly3.png`,
     },
     portrait: {
         classic: `${IMAGE_BASE_PATH}/wiskenly1.png`,
-        soft: `${IMAGE_BASE_PATH}/wiskenly2.png`,
+        soft: `${IMAGE_BASE_PATH}/wiskenly-wide1.png`,
         outdoor: `${IMAGE_BASE_PATH}/wiskenly5.png`,
     },
     studioFun: {
@@ -47,16 +47,8 @@ const GALLERY_IMAGES = Object.freeze([
         alt: "Candid portrait of Wiskenly and Ondris",
     },
     {
-        src: IMAGE_SETS.portrait.outdoor,
-        alt: "Outdoor portrait of Wiskenly and Ondris",
-    },
-    {
         src: IMAGE_SETS.studioFun.glasses,
         alt: "Studio fun portrait of Wiskenly and Ondris",
-    },
-    {
-        src: IMAGE_SETS.studioFun.closeEyes,
-        alt: "Studio portrait of Wiskenly and Ondris with playful pose",
     },
     {
         src: IMAGE_SETS.studioFun.cowboy,
@@ -162,7 +154,7 @@ function CoupleSection() {
           <div class="name-line">
             <p>Mempelai Wanita</p>
             <h3 class="script-name">Wiskenly Tamaka</h3>
-            <span>Putri Bungsu dari Alm. Bapak Hidayat Tamaka & Alm. Ibu Aghusta Sasuwe</span>
+            <span>Putri Bungsu dari Alm. Bapak Hidayat Tamaka & Almh. Ibu Aghusta Sasuwe</span>
           </div>
           <div class="name-line">
             <p>Mempelai Pria</p>
@@ -171,7 +163,7 @@ function CoupleSection() {
           </div>
           <blockquote class="verse">
             <span>KOLOSE 3:14-15</span>
-            Dan di atas semuanya itu: kenakanlah kasih, sebagai pengikat yang mempersatukan dan menyempurnakan. Hendaklah damai sejahtera Kristus memerintah dalam hatimu, karena untuk itulah kamu telah dipanggil menjadi satu tubuh. Dan bersyukurlah.
+            Dan di atas semuanya itu: kenakanlah kasih, sebagai pengikat yang mempersatukan dan menyempurnakan. Hendaklah damai sejahtera Kristus memerintah dalam hatimu, karena untuk itulah kamu telah dipanggil menjadi satu tubuh.
           </blockquote>
         </div>
       </div>
@@ -779,13 +771,13 @@ async function generateInvitationPdf() {
 
     context.fillStyle = "#003a6b";
   context.font = "24px Elms Sans, Arial, sans-serif";
-    context.fillText("1 Korintus 1:4", canvas.width / 2, currentY);
+    context.fillText("KOLOSE 3:14-15", canvas.width / 2, currentY);
     currentY += 40;
     context.fillStyle = "#6c8295";
   context.font = "25px Playfair Display, Georgia, serif";
     wrapCanvasTextCenter(
         context,
-        "Kami senantiasa mengucap syukur kepada Allah karena kasih karunia-Nya yang dianugerahkan dalam Kristus Yesus.",
+        "Dan di atas semuanya itu: kenakanlah kasih, sebagai pengikat yang mempersatukan dan menyempurnakan. Hendaklah damai sejahtera Kristus memerintah dalam hatimu, karena untuk itulah kamu telah dipanggil menjadi satu tubuh.",
         canvas.width / 2,
         currentY,
         880,
